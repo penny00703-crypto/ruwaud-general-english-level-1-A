@@ -1267,6 +1267,11 @@ function teacherEditionPage(page,slide){
 
 
 </script><script>
+lesson.pages[2].note="شغّل كلّ كلمة من المجموعة الأولى، ثم اضغط على رموزها من اليسار إلى اليمين. اطلب ترديد الأصوات ثم الكلمة كاملة. شغّل أغنية الأصوات وردّداها معًا.";
+lesson.pages[3].note="كرّر الخطوات مع bed وred وpig وsit. شغّل تسجيل كلّ كلمة واضغط على رموزها بالترتيب، ثم اطلب من الطالب ترديد الكلمات مع الأغنية.";
+lesson.pages[4].note="خصّص خمس جولات للدمج: bag، pen، red، hat، sit. اطلب قراءة الكلمة ثم شغّلها للتحقّق. في الجولات الثلاث التالية شغّل cat ثم pig ثم bed، واطلب نطق أصوات كلّ كلمة بالترتيب قبل إظهار الإجابة.";
+lesson.pages[5].note="شغّل التسجيل في كلّ جولة من الجولات الثلاث. اطلب اختيار الصورة والكلمة المطابقتين، ثم راجع مع الطالب الرموز الصوتية التي تظهر بعد الإجابة الصحيحة واطلب ترديد الكلمة.";
+[2,3,3,2,7,3].forEach((m,i)=>lesson.pages[i].minutes=m);
 const pages=makeLessonPages();
 const $=id=>document.getElementById(id);
 const digit=n=>n.toLocaleString('ar',{numberingSystem:'arab'});
