@@ -218,7 +218,7 @@ body:not(.cover) #slide{
 #slide .prGrid .wrong{outline:3px solid #b43529}
 #slide .prTitle,#slide .gloss21{font:bold min(5.6vh,3.3vw)/1.35 Arial;margin-bottom:1.5vh}
 #slide .line21{min-height:9vh;background:#e0f0df;border-radius:2vh;display:grid;place-items:center}
-#slide .result21{min-height:10vh}
+#slide .result21{min-height:10vh;display:flex;align-items:center;justify-content:center;direction:ltr;gap:1.1em}#slide .result21 bdi[lang="ar"]{line-height:1.45}
 #slide .result21 button{padding:0 .6em;margin:0}
 @media(min-aspect-ratio:6/5){
 body #stage #slide{width:95%;max-width:1850px;min-height:60vh;align-content:center;padding:1.6vh 1.5vw}
@@ -521,7 +521,7 @@ function stageContent(p){
 function paint21(i){return '<span class="paint" style="background:'+colourHex[i]+'"></span>'}
 function question(p){
  const q=item(),key=orderKey(),old=records.get(key),v=selection.get(key)||[]
- if(q.kind==='choose')return '<div class="prTitle">'+q.prompt+'</div>'+action('listen','🔊 استمع','class="primary"')+'<div class="prGrid">'+q.options.map((w,i)=>'<button data-choice="'+i+'" aria-label="'+String.fromCharCode(65+i)+'" '+(old?'disabled':'')+' class="'+(old?.value===w?'correct':'')+'">'+bdi(String.fromCharCode(65+i))+paint21(colours.indexOf(w))+'</button>').join('')+'</div><div class="result21">'+(old?'<button data-say="'+q.answer+'">'+bdi(q.answer)+' 🔊</button>':'')+'</div>'
+ if(q.kind==='choose')return '<div class="prTitle">'+q.prompt+'</div>'+action('listen','🔊 استمع','class="primary"')+'<div class="prGrid">'+q.options.map((w,i)=>'<button data-choice="'+i+'" aria-label="'+String.fromCharCode(65+i)+'" '+(old?'disabled':'')+' class="'+(old?.value===w?'correct':'')+'">'+bdi(String.fromCharCode(65+i))+paint21(colours.indexOf(w))+'</button>').join('')+'</div><div class="result21" aria-live="polite">'+(old?bdi(q.answer)+'<bdi dir="rtl" lang="ar">'+esc(label(q.answer))+'</bdi>':'')+'</div>'
  if(q.kind==='pairs'){
  let done=old?q.ids:v.filter(x=>typeof x==='number'),active=v.find(x=>typeof x==='string')
  return '<div class="prTitle">اضغط على البطاقات وطابِق كل كلمة مع لونها المناسب.</div><div class="prGrid">'+q.ids.map(id=>'<button data-pick="'+id+'" '+(done.includes(id)?'disabled class="correct"':active==='pick'+id?'class="selected"':'')+'>'+bdi(colours[id])+'</button>').join('')+'</div><div class="prGrid">'+q.ids.map((_,j)=>{let id=q.ids[(j+q.shift)%3];return '<button data-paint="'+id+'" aria-label="'+ar(j+1)+'" '+(done.includes(id)?'disabled class="correct"':active==='paint'+id?'class="selected"':'')+'>'+paint21(id)+'</button>'}).join('')+'</div><div>'+ar(done.length)+' / ٣</div>'
@@ -659,7 +659,7 @@ field.onclick=e=>{
  }
  if(d.say){speak(d.say);return}
  if(d.warm!==undefined){field.querySelectorAll('[data-warm]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');melody(true,Number(d.warm));return}
- if(d.choice!==undefined){const v=q.options[Number(d.choice)];if(v===q.answer)complete(v);else{b.classList.add('wrong');retry();}return}
+ if(d.choice!==undefined){const v=q.options[Number(d.choice)];if(v===q.answer){if(page>=1&&page<=9){complete(v,true);speak(v)}else complete(v)}else{b.classList.add('wrong');retry();}return}
  if(d.order!==undefined){const key=orderKey(),buffer=selection.get(key)||[],v=q.shuffled[Number(d.order)];
  if(v!==q.words[buffer.length]){b.classList.add('wrong');retry('جرّب البطاقة التالية في الترتيب.');return}
  selection.set(key,[...buffer,v]);if(buffer.length+1===q.words.length)complete([...buffer,v]);else render();return;}
